@@ -1,0 +1,56 @@
+{{define "title"}}Лабораторні роботи{{end}}
+
+{{define "content"}}
+<main>
+    <h2>Результати лабораторних робіт</h2>
+
+    <p>Поточна дата та час: <strong>{{.Now.Format "02.01.2006 15:04:05"}}</strong></p>
+
+    <form method="GET" action="/students" style="margin: 1rem 0;">
+        <label for="group">Фільтр за групою:</label>
+        <select name="group" id="group">
+            <option value="">— Усі групи —</option>
+            {{range $g := index .Data "groups"}}
+                <option value="{{$g}}"
+                    {{if eq $g (index $.StringMap "group_filter")}}selected{{end}}>
+                    {{$g}}
+                </option>
+            {{end}}
+        </select>
+        <button type="submit">Застосувати</button>
+        {{if index .StringMap "group_filter"}}
+            <a href="/students">Скинути</a>
+        {{end}}
+    </form>
+
+    {{$rows := index .Data "students"}}
+    {{if $rows}}
+    <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Студент</th>
+                <th>Група</th>
+                <th>Лабораторна робота</th>
+                <th>Оцінка</th>
+                <th>Статус</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range $i, $s := $rows}}
+            <tr>
+                <td>{{inc $i}}</td>
+                <td>{{$s.Name}}</td>
+                <td>{{$s.Group}}</td>
+                <td>{{$s.Lab}}</td>
+                <td>{{$s.Grade}}</td>
+                <td>{{$s.Status}}</td>
+            </tr>
+            {{end}}
+        </tbody>
+    </table>
+    {{else}}
+    <p>За вибраним фільтром студентів не знайдено.</p>
+    {{end}}
+</main>
+{{end}}
