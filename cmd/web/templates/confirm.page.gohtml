@@ -1,0 +1,10 @@
+{{define "title"}}Підтвердження{{end}}
+
+{{define "content"}}
+<main>
+    <h2>Дані отримано!</h2>
+    <p>Незданих лабораторних: <strong>{{index .StringMap "lab_amount"}}</strong></p>
+    <p>А Ви як думаєте, це привід пишатись чи сумувати ?</p>
+    <a href="/form">Повернутись до форми</a>
+</main>
+{{end}}

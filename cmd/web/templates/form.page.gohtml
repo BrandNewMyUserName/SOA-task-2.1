@@ -1,0 +1,9 @@
+{{define "title"}}Опитування{{end}}
+
+{{define "content"}}
+<h2>Скільки незданих лабораторних робіт у Вас залишилось</h2>
+<form action="/submit" method="POST">
+    <input type="text" name="lab_amount" placeholder="Введіть кількість незданих лабораторних">
+    <button type="submit">Відправити</button>
+</form>
+{{end}}
