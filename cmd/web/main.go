@@ -12,6 +12,10 @@ func main() {
         render(w, "test.page.gohtml")
     })
 
+    http.HandleFunc("/about", func(w http.ResponseWriter, r *http.Request) {
+        render(w, "about.page.gohtml")
+    })
+
     fmt.Println("Starting front end service on port 8080")
     err := http.ListenAndServe(":8080", nil)
     if err != nil {
