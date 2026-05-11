@@ -38,5 +38,7 @@ func render(w http.ResponseWriter, t string) {
         return
     }
 
-    tmpl.Execute(w, nil)
+    if err = tmpl.ExecuteTemplate(w, "base.layout.gohtml", nil); err != nil {
+        http.Error(w, err.Error(), http.StatusInternalServerError)
+    }
 }
